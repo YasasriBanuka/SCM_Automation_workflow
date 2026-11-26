@@ -105,6 +105,45 @@ export class navigationFlow {
     readonly btnTeams: Locator;
     readonly btnTask: Locator;
 
+    // =============================RFQ Management =============================
+    readonly btnRFQManagement: Locator;
+    readonly lblRFQ: Locator;
+    readonly btnCreateRFQ: Locator;
+
+    // =============================Purchase Orders==============================
+    readonly btnPO: Locator;
+    readonly lblAllPo: Locator;
+    readonly btncreatePOs: Locator;
+
+    // ============================= Purchase Requisition ==============================
+    readonly btnRPR: Locator;
+    readonly btnRaisePR: Locator;
+
+    // ============================= Finance ==============================
+    readonly btnFinance: Locator;
+    readonly linkLandedCosts: Locator;
+    readonly btnCreateLandedCost: Locator;
+
+    // ============================= User Management ================================
+    readonly btnUserManagement: Locator;
+    readonly btnUsersAndRoles: Locator;
+    readonly btncreateAdmin: Locator;
+    readonly btncreateUSer: Locator;
+    readonly linkRolePermission: Locator;
+    readonly linkGrantAccess: Locator;
+
+    // ============================= Staff Management  ===============================
+    readonly btnStaffManagement: Locator;
+    readonly linkDepartment: Locator;
+    readonly btnAddDepartment: Locator;
+    readonly linkStaffProfile: Locator;
+
+    //=============================Settings================================
+    readonly btnSettings: Locator;
+    readonly optOrganization: Locator;
+    readonly optBranches: Locator;
+    readonly optCurrency: Locator;
+    readonly optMessagingProviders: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -206,6 +245,46 @@ export class navigationFlow {
         this.lblSt = page.getByRole('link', { name: 'Staff Tasks', exact: true });
         this.btnTeams = page.getByRole('button', { name: 'Teams', exact: true });
         this.btnTask = page.getByRole('button', { name: ' Create Task', exact: true });
+
+        //RFQ 
+        this.btnRFQManagement = page.getByRole('button', { name: 'RFQ Management', exact: true });
+        this.lblRFQ = page.getByRole('link', { name: 'RFQ List', exact: true });
+        this.btnCreateRFQ = page.getByRole('button', { name: 'Create RFQ', exact: true });
+
+        //Purchase Orders
+        this.btnPO = page.getByRole('button', { name: 'Purchase Orders', exact: true });
+        this.lblAllPo = page.getByRole('link', { name: 'All POs', exact: true });
+        this.btncreatePOs = page.getByRole('button', { name: 'Create PO', exact: true });
+
+        //RPR
+        this.btnRPR = page.getByRole('link', { name: 'Purchase Requisitions', exact: true });
+        this.btnRaisePR = page.getByRole('button', { name: 'Raise PR', exact: true });
+
+        //Finance
+        this.btnFinance = page.getByRole('button', { name: 'Finance', exact: true });
+        this.linkLandedCosts = page.getByRole('link', { name: 'Landed Costs', exact: true });
+        this.btnCreateLandedCost = page.getByRole('button', { name: 'Create Landed Cost', exact: true });
+
+        //User Management 
+        this.btnUserManagement = this.page.getByRole('button', { name: 'User Management', exact: true });
+        this.btnUsersAndRoles = this.page.getByRole('link', { name: 'Users & Roles', exact: true });
+        this.btncreateAdmin = this.page.getByRole('button', { name: 'Create Admin', exact: true });
+        this.btncreateUSer = this.page.getByRole('button', { name: 'Create User', exact: true });
+        this.linkRolePermission = this.page.getByRole('link', { name: 'Roles & Permissions', exact: true });
+        this.linkGrantAccess = this.page.getByRole('link', { name: 'Temporary Access', exact: true });
+
+        //Staff Management 
+        this.btnStaffManagement = page.getByRole('button', { name: 'Staff Management', exact: true });
+        this.linkDepartment = page.getByRole('link', { name: 'Departments', exact: true });
+        this.btnAddDepartment = this.page.getByRole('button', { name: 'Add Department', exact: true });
+        this.linkStaffProfile = page.getByRole('link', { name: 'Staff Profiles', exact: true });
+
+        //Settings
+        this.btnSettings = this.page.getByRole('button', { name: 'Settings', exact: true });
+        this.optOrganization = this.page.getByRole('link', { name: 'Organization', exact: true })
+        this.optBranches = this.page.getByRole('link', { name: 'Branches', exact: true });
+        this.optCurrency = this.page.getByRole('link', { name: 'Currency', exact: true });
+        this.optMessagingProviders = this.page.getByRole('link', { name: 'Messaging Providers', exact: true });
 
     }
     //Supplier 
@@ -538,6 +617,7 @@ export class navigationFlow {
         await this.btnTask.click();
     }
 
+
     async viewTask(TaskNumber: string) {
         await this.lblSt.click();
         const targetRow = this.page
@@ -547,5 +627,146 @@ export class navigationFlow {
             });
 
         await targetRow.click();
+    }
+    //RFQ 
+    async createRFQ() {
+        await this.btnRFQManagement.click();
+        await this.lblRFQ.click();
+        await this.btnCreateRFQ.click();
+    }
+
+    async viewRfq(RFQNo: string) {
+        await this.btnRFQManagement.click();
+        await this.lblRFQ.click();
+
+        const targetRow = this.page
+            .locator('tbody tr')
+            .filter({
+                has: this.page.getByText(RFQNo, { exact: true })
+            });
+
+        await targetRow.click();
+    }
+    //POs
+    async navigateToPurchaseOrders() {
+        await this.btnPO.click();
+        await this.lblAllPo.click();
+    }
+    async navigateToCreatePurchaseOrders() {
+        await this.btnPO.click();
+        await this.lblAllPo.click();
+        await this.btncreatePOs.click();
+    }
+
+    async viewPos(posNo: string) {
+        await this.navigateToPurchaseOrders();
+        const targetRow = this.page
+            .locator('tbody tr')
+            .filter({
+                has: this.page.getByText(posNo, { exact: true })
+            });
+
+        await targetRow.click();
+    }
+    async addRPR() {
+        await this.btnRPR.click();
+        await this.btnRaisePR.click();
+    }
+
+    async viewRpr(rprNumber: string) {
+        await this.btnRPR.click();
+        const targetRow = this.page
+            .locator('tbody tr')
+            .filter({
+                has: this.page.getByText(rprNumber, { exact: true })
+            });
+
+        await targetRow.click();
+    }
+    //Finance
+    async openFinance() {
+        await this.btnFinance.click();
+        await this.linkLandedCosts.click();
+        await this.btnCreateLandedCost.click();
+    }
+
+    async viewFinance(LCostNumber: string) {
+        await this.btnFinance.click();
+        await this.linkLandedCosts.click();
+        const targetRow = this.page
+            .locator('tbody tr')
+            .filter({
+                has: this.page.getByText(LCostNumber, { exact: true })
+            });
+
+        await targetRow.click();
+
+    }
+    async navigateToUserManagement() {
+        await this.btnUserManagement.click();
+        await this.btnUsersAndRoles.click();
+    }
+    async createAdmin() {
+        await this.navigateToUserManagement();
+        await this.btncreateAdmin.click();
+    }
+    async createUSer() {
+        await this.navigateToUserManagement();
+        await this.btncreateUSer.click();
+    }
+
+    async addRolePermission() {
+        await this.btnUserManagement.click();
+        await this.linkRolePermission.click();
+    }
+    async addTempGrantAccess() {
+        await this.btnUserManagement.click();
+        await this.linkGrantAccess.click();
+    }
+
+    async navigateToStaffManagement() {
+        await this.btnStaffManagement.click();
+    }
+    async addDepartment() {
+        await this.navigateToStaffManagement();
+        await this.linkDepartment.click();
+        await this.btnAddDepartment.click();
+    }
+
+    async addSProfile() {
+        await this.navigateToStaffManagement();
+        await this.linkStaffProfile.click();
+    }
+
+    async viewStaffProfile(staffNumber: string) {
+        await this.addSProfile();
+        const targetRow = this.page
+            .locator('tbody tr')
+            .filter({
+                has: this.page.getByText(staffNumber, { exact: true })
+            });
+
+        await targetRow.click();
+    }
+
+    //Setting 
+    async clickSettings() {
+        await this.btnSettings.click();
+    }
+    async clickOrg() {
+        await this.btnSettings.click();
+        await this.optOrganization.click();
+    }
+    async clickBranches() {
+        await this.clickSettings();
+        await this.optBranches.click();
+    }
+    async clickCurrency() {
+        await this.clickSettings();
+        await this.optCurrency.click();
+    }
+    async clickMessagingProviders() {
+        await this.clickSettings();
+        await this.optMessagingProviders.click();
     }
 }
